@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Beautiful Rukayya 💖</title>
+    <style>
+        :root {
+            --primary-love: #ff4757;
+            --soft-rose: #ff7675;
+            --gold: #ffeaa7;
+            --dark-velvet: #1e1e24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2d3436, #000000);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* --- BACKGROUND FLOATING HEARTS --- */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 71, 87, 0.2);
+            animation: floatUpwards 6s linear infinite;
+            font-size: 1.5rem;
+        }
+
+        /* --- COUNTDOWN SCREEN --- */
+        #countdown-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #2c0c11 0%, #0b0204 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+            text-align: center;
+            padding: 20px;
+        }
+
+        #countdown-screen h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+            font-style: italic;
+        }
+        
+        .sub-title {
+            color: var(--soft-rose);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .timer {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .time-box {
+            background: rgba(255, 71, 87, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            min-width: 90px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .time-box label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .bypass-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+        .bypass-btn:hover { 
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.7);
+        }
+
+        /* --- MAIN CONTENT (THE SURPRISE) --- */
+        #main-content {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            text-align: center;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .visible {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        .love-header h2 {
+            font-size: 3.2rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+            margin-bottom: 5px;
+        }
+
+        .love-header p {
+            color: var(--gold);
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        /* Love Note Jar Interaction */
+        .jar-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .jar-icon {
+            font-size: 4rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s;
+            animation: gentleSwing 3s ease-in-out infinite;
+        }
+        .jar-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .note-display {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #ffeaa7;
+            min-height: 40px;
+            transition: opacity 0.3s;
+        }
+
+        /* Big Gift Box Interaction */
+        .gift-box {
+            font-size: 6rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 15px rgba(255, 71, 87, 0.3));
+        }
+        .gift-box:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* Letter Styling */
+        .letter-popup {
+            background: #fff0f2;
+            color: #2c3e50;
+            padding: 40px 30px;
+            border-radius: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-top: 30px;
+            display: none;
+            border-left: 5px solid var(--primary-love);
+            position: relative;
+        }
+        .letter-popup::before {
+            content: "♥";
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: var(--soft-rose);
+            font-size: 1.5rem;
+        }
+
+        .letter-popup.open {
+            display: block;
+            animation: slideDown 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .letter-popup h3 {
+            font-family: 'Georgia', serif;
+            color: var(--primary-love);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 1px dashed var(--soft-rose);
+            padding-bottom: 10px;
+        }
+
+        .letter-popup p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        /* Animations */
+        @keyframes floatUpwards {
+            0% { transform: translateY(110vh) translateX(0) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes gentleSwing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Full Screen Confetti Elements */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            position: absolute;
+            z-index: 999;
+            animation: confettiFall 4s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-5vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND HEART GENERATOR -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- 1. COUNTDOWN SCREEN -->
+    <div id="countdown-screen">
+        <h1>Rukayya's Birthday Surprise</h1>
+        <div class="sub-title">Waiting for the most beautiful day of the year...</div>
+        <div class="timer">
+            <div class="time-box"><span id="days">00</span><label>Days</label></div>
+            <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+            <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+            <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+        </div>
+        <button class="bypass-btn" onclick="unlockWebsite()">Enter My Heart 💖</button>
+    </div>
+
+    <!-- 2. MAIN INTERACTIVE SURPRISE PAGE -->
+    <div id="main-content">
+        <div class="love-header">
+            <h2>Happy Birthday, Rukayya! 🌹</h2>
+            <p>To the one who makes my world absolutely beautiful...</p>
+        </div>
+
+        <!-- Interactive Feature: The Little Jar of Love Notes -->
+        <div class="jar-section">
+            <div class="jar-icon" onclick="pullLoveNote()">🏺</div>
+            <p style="margin-top: 10px; font-weight: bold;">Tap Rukayya's Magic Jar</p>
+            <p style="font-size: 0.85rem; color: #a29bfe;">(Pull out a reason why you are irreplaceable)</p>
+            <div class="note-display" id="noteDisplay">Click the jar to pick a note...</div>
+        </div>
+
+        <!-- Interactive Feature: The Main Birthday Present -->
+        <div class="gift-box" id="mainGift" onclick="openSpecialGift()">🎁</div>
+        <p style="color: var(--gold); font-size: 1.1rem; letter-spacing: 1px;">Click your final birthday gift, Rukayya</p>
+
+        <!-- The Emotional Romantic Letter Popup -->
+        <div class="letter-popup" id="loveLetter">
+            <h3>My Dearest Rukayya,</h3>
+            <p>Today is a celebration of the day the world became a brighter, warmer, and endlessly more beautiful place just because you were born.</p>
+            <p>You have this magical way of bringing peace and absolute joy into my life. Every smile of yours matters, and today, I hope your heart is overflowing with all the love you completely deserve.</p>
+            <p>May this year whisper endless happiness into your life, grant your deepest dreams, and keep you safe and smiling always.</p>
+            <p style="font-weight: bold; color: var(--primary-love); text-align: right; margin-top: 20px; font-size: 1.2rem;">Happy Birthday, My Precious. Forever & Always. 💖</p>
+        </div>
+    </div>
+
+    <!-- OPTIONAL: Un-comment the line below and add a direct link to an mp3 file if you want music playing when it unlocks -->
+    <!-- <audio id="bgMusic" src="your-romantic-song-link.mp3" loop></audio> -->
+
+    <script>
+        // Set target countdown to July 5th, 2026
+        const targetDate = new Date("July 5, 2026 00:00:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            if (difference < 0) {
+                clearInterval(countdownInterval);
+                unlockWebsite();
+            }
+        }, 1000);
+
+        // Ambient Floating Hearts Background Generation
+        const heartContainer = document.getElementById("heartBg");
+        const heartSymbols = ["❤️", "💖", "💕", "🌸", "✨"];
+        
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 1 + 1) + "rem";
+            heartContainer.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 400);
+
+        // Transition from Countdown screen to main experience
+        function unlockWebsite() {
+            document.getElementById("countdown-screen").style.opacity = "0";
+            
+            // Try to trigger music if user added one
+            const music = document.getElementById("bgMusic");
+            if(music) { music.play().catch(e => console.log("Music needs direct click interaction")); }
+
+            setTimeout(() => {
+                document.getElementById("countdown-screen").style.display = "none";
+                document.getElementById("main-content").classList.add("visible");
+            }, 1500);
+        }
+
+        // --- INTERACTIVE FEATURES ---
+
+        // 1. The Interactive Love Note Jar
+        const loveNotes = [
+            "✨ Your smile has the power to brighten up my darkest days.",
+            "💖 The world is infinitely better with you in it, Rukayya.",
+            "🌹 You have the kindest soul and most beautiful heart I've ever known.",
+            "🌟 Every single little memory created with you is my absolute favorite.",
+            "✨ Thank you for just being uniquely you. You are irreplaceable.",
+            "🌸 Wishing you everything beautiful today, because you give beauty to everything!"
+        ];
+        
+        let lastNoteIndex = -1;
+        function pullLoveNote() {
+            const display = document.getElementById("noteDisplay");
+            display.style.opacity = "0";
+            
+            setTimeout(() => {
+                let randomIndex;
+                // Keep looking until we get a fresh note different from the last click
+                do {
+                    randomIndex = Math.floor(Math.random() * loveNotes.length);
+                } while (randomIndex === lastNoteIndex);
+                
+                lastNoteIndex = randomIndex;
+                display.innerText = loveNotes[randomIndex];
+                display.style.opacity = "1";
+            }, 300);
+        }
+
+        // 2. Main Gift Box Reveal with Full-Screen Confetti Burst
+        function openSpecialGift() {
+            document.getElementById("mainGift").innerText = "❤️✨";
+            document.getElementById("loveLetter").classList.add("open");
+            triggerConfetti();
+
+            setTimeout(() => {
+                document.getElementById("loveLetter").scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ff4757', '#ff6b81', '#ffeaa7', '#ffffff', '#ff7675'];
+            for (let i = 0; i < 70; i++) {
+                const conf = document.createElement("div");
+                conf.classList.add("confetti");
+                conf.style.left = Math.random() * 100 + "vw";
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(conf);
+
+                setTimeout(() => { conf.remove(); }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
